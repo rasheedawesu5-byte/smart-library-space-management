@@ -1,0 +1,45 @@
+{
+  "name": "smart-library-backend",
+  "version": "1.0.0",
+  "description": "QR code-based smart library space management system backend",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "lint": "eslint src",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js"
+  },
+  "keywords": ["library", "occupancy", "qr-code", "real-time", "tracking"],
+  "author": "Rasheeda Wesu",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "pg": "^8.8.0",
+    "redis": "^4.6.5",
+    "socket.io": "^4.5.4",
+    "jwt-simple": "^0.5.6",
+    "bcryptjs": "^2.4.3",
+    "validator": "^13.9.0",
+    "qrcode": "^1.5.0",
+    "joi": "^17.9.1",
+    "winston": "^3.8.2",
+    "express-rate-limit": "^6.7.0",
+    "helmet": "^7.0.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20",
+    "jest": "^29.5.0",
+    "supertest": "^6.3.3",
+    "eslint": "^8.38.0"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  }
+}
