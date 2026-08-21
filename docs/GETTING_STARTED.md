@@ -196,31 +196,6 @@ curl -X POST http://localhost:3001/api/spaces \
   }'
 ```
 
-### Generate QR Code
-
-```bash
-curl -X POST http://localhost:3001/api/qrcodes \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer <YOUR_TOKEN>" \
-  -d '{
-    "space_id": 1,
-    "quantity": 1
-  }'
-```
-
-### Check-In
-
-```bash
-curl -X POST http://localhost:3001/api/checkins \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer <YOUR_TOKEN>" \
-  -d '{
-    "qr_hash": "<QR_HASH_FROM_GENERATION>"
-  }'
-```
-
-See [API.md](docs/API.md) for complete API documentation
-
 ## Troubleshooting
 
 ### Port Already in Use
@@ -251,121 +226,16 @@ kill -9 <PID>
 - Start Redis: `redis-server`
 - Or on macOS: `brew services start redis`
 
-### Frontend Won't Connect to Backend
-
-**Problem**: `Cannot POST /api/auth/login`
-
-**Solution**:
-- Ensure backend is running on port 3001
-- Check `REACT_APP_API_URL` in frontend `.env`
-- Clear browser cache and restart frontend
-
-## Project Structure
-
-```
-smart-library-space-management/
-├── backend/                    # Node.js Express API
-│   ├── src/
-│   │   ├── controllers/       # API request handlers
-│   │   ├── routes/            # API route definitions
-│   │   ├── services/          # Business logic (if needed)
-│   │   ├── middleware/        # Auth, validation, error handling
-│   │   ├── config/            # Database, Redis configuration
-│   │   ├── utils/             # Utility functions
-│   │   └── index.js           # Server entry point
-│   ├── package.json
-│   ├── Dockerfile
-│   └── .env.example
-├── frontend/                   # React Dashboard
-│   ├── src/
-│   │   ├── components/        # Reusable React components
-│   │   ├── pages/             # Page components
-│   │   ├── styles/            # CSS stylesheets
-│   │   ├── App.js             # Root component
-│   │   └── index.js           # ReactDOM render
-│   ├── public/                # Static assets
-│   ├── package.json
-│   └── .env.example
-├── database/
-│   └── schema.sql             # PostgreSQL schema
-├── docs/
-│   ├── API.md                 # API documentation
-│   ├── DATABASE.md            # Database schema docs
-│   ├── ARCHITECTURE.md        # System architecture
-│   └── GETTING_STARTED.md     # This file
-├── docker-compose.yml         # Docker configuration
-├── .env.example               # Environment template
-└── README.md                  # Project overview
-```
-
 ## Next Steps
 
-1. **Explore the Dashboard**
-   - View real-time occupancy
-   - Monitor space utilization
-   - Check analytics
+1. Explore the Dashboard
+2. Create test library spaces
+3. Generate QR codes
+4. Test check-in/check-out
+5. Review analytics
 
-2. **Create Test Data**
-   - Add library spaces
-   - Generate QR codes
-   - Test check-in/check-out
-
-3. **Customize**
-   - Modify space types
-   - Add custom fields
-   - Implement additional features
-
-4. **Deploy**
-   - Configure production environment
-   - Set up SSL certificates
-   - Deploy to server
-
-## Support & Documentation
-
-- **API Documentation**: [docs/API.md](docs/API.md)
-- **Database Schema**: [docs/DATABASE.md](docs/DATABASE.md)
-- **System Architecture**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- **GitHub Issues**: [Report bugs](https://github.com/rasheedawesu5-byte/smart-library-space-management/issues)
-
-## Development Tips
-
-### Hot Reload
-
-Both frontend and backend support hot reload during development:
-- Backend: `npm run dev` (uses nodemon)
-- Frontend: `npm start` (built into react-scripts)
-
-### Database Migrations
-
-To add new tables or modify schema:
-1. Update `database/schema.sql`
-2. Recreate database: `psql -U postgres -d smart_library -f database/schema.sql`
-
-### Logging
-
-Backend logs are written to:
-- `error.log` - Error level logs
-- `combined.log` - All logs
-
-Set log level in `.env`: `LOG_LEVEL=debug|info|warn|error`
-
-### Testing
-
-Run tests:
-```bash
-# Backend
-cd backend && npm test
-
-# Frontend
-cd frontend && npm test
-```
-
-## License
-
-MIT License - See LICENSE file for details
+See [API.md](docs/API.md) for complete API documentation
 
 ---
 
 **Happy coding! 🎉**
-
-For questions or issues, please open a GitHub issue or contact the development team.
